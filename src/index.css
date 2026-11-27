@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: 39 17% 87%;
+  --bg-surface: 38 15% 83%;
+  --bg-elevated: 40 20% 92%;
+  --bg-graphite: 214 10% 21%;
+  --bg-graphite-deep: 155 10% 15%;
+
+  --bg-cta: 144 13% 27%;
+  --bg-cta-hover: 144 15% 21%;
+  --text-cta: 40 24% 96%;
+
+  --text-primary: 215 11% 22%;
+  --text-ink: 216 12% 16%;
+  --text-secondary: 215 9% 32%;
+  --text-muted: 35 8% 36%;
+  --text-on-graphite: 40 24% 95%;
+  --text-on-graphite-muted: 38 14% 78%;
+
+  --border-hairline: 38 12% 75%;
+  --border-graphite: 155 8% 28%;
+  --accent-stone: 144 13% 27%;
+
+  --gradient-editorial: linear-gradient(155deg, hsl(39 18% 88%) 0%, hsl(38 15% 82%) 100%);
+  --gradient-graphite: linear-gradient(145deg, hsl(155 10% 15%) 0%, hsl(214 11% 20%) 100%);
+
+  --shadow-soft: 0 12px 32px -12px hsl(35 15% 18% / 0.12);
+  --shadow-elevated: 0 24px 56px -16px hsl(35 18% 14% / 0.20);
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-canvas: hsl(var(--bg-canvas));
+  --color-surface: hsl(var(--bg-surface));
+  --color-elevated: hsl(var(--bg-elevated));
+  --color-graphite: hsl(var(--bg-graphite));
+  --color-graphite-deep: hsl(var(--bg-graphite-deep));
+
+  --color-cta: hsl(var(--bg-cta));
+  --color-cta-hover: hsl(var(--bg-cta-hover));
+  --color-cta-text: hsl(var(--text-cta));
+
+  --color-ink: hsl(var(--text-ink));
+  --color-primary-text: hsl(var(--text-primary));
+  --color-secondary-text: hsl(var(--text-secondary));
+  --color-muted-text: hsl(var(--text-muted));
+  --color-ice: hsl(var(--text-on-graphite));
+  --color-ice-muted: hsl(var(--text-on-graphite-muted));
+
+  --color-hairline: hsl(var(--border-hairline));
+  --color-graphite-border: hsl(var(--border-graphite));
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: hsl(var(--bg-canvas));
+    color: hsl(var(--text-primary));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: hsl(var(--bg-canvas));
+    color: hsl(var(--text-primary));
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: hsl(var(--bg-cta));
+  }
+}
+
+.editorial-gradient {
+  background: var(--gradient-editorial);
+}
+
+.graphite-gradient {
+  background: var(--gradient-graphite);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+.subtle-grain {
+  background-image: radial-gradient(hsl(35 14% 24% / 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes subtleRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.whatsapp-ring {
+  animation: subtleRing 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .whatsapp-ring {
+    animation: none;
+  }
+}
